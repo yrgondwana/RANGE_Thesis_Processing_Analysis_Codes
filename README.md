@@ -84,17 +84,17 @@ flowchart TD
 | DP 4 | `4_DP_Step_4_Database_Compilation_.py` | Extracts boma and background temperature statistics from all 216,018 rasters (216,000 downsampled + 18 native), computes thermal contrast metrics (ΔT, SNR, contrast ratio), and joins the ground-truth animal counts and weather metadata. Flags the rain-affected missions. | `ThermalContrastDatabase_Complete_v2.csv` |
 
 ### Part 2: Data analysis (`2_Data_Analysis_Codes/`)
-| Step | Script | Purpose | Key outputs |
-|---   |---|---|---|
-| DA 1 | `1_DA_Step_1_EDA_.py` | Data validation and exploratory analysis at native 0.10 m. Defines the median-based contrast metric used throughout, compares the three backgrounds, and runs Spearman correlations. | EDA figures, tables and text reports |
+| Step                                     | Script | Purpose | Key outputs |
+|---                                       |---|---|---|
+| DA 1 | `1_DA_Step_1_EDA_.py`             | Data validation and exploratory analysis at native 0.10 m. Defines the median-based contrast metric used throughout, compares the three backgrounds, and runs Spearman correlations. | EDA figures, tables and text reports |
 
-| DA 2 | `2_DA_Step_2_Temporal_RQ_1_.py` | **RQ1.** Temporal model comparison (M0 to M4), estimated marginal means by time of night, ROC analysis and the Youden detection threshold, and detection probability by time slot. | Temporal figures and tables, `S2_youden_threshold.json` |
+| DA 2 | `2_DA_Step_2_Temporal_RQ_1_.py`   | **RQ1.** Temporal model comparison (M0 to M4), estimated marginal means by time of night, ROC analysis and the Youden detection threshold, and detection probability by time slot. | Temporal figures and tables, `S2_youden_threshold.json` |
 
 | DA 3 | `3_DA_Step_3_Resolution_RQ_2_.py` | **RQ2.** Derives a threshold for each background type (plus per-size thresholds for the global background), computes detection probability against resolution, runs unsupervised anomaly detection, fits degradation curves and builds the pixel-adequacy / density feasibility figure. | Detection and degradation figures and tables, `S3_three_thresholds.json` |
 
 | DA 4 | `4_DA_Step_4_Resolution_RQ_3_.py` | **RQ3.** Regression, Spearman correlations, density versus count as predictor, per-boma slopes, density-category classification (ordinal logistic regression and random forest with leave-one-boma-out cross-validation) and random-forest count regression. | Quantification figures and tables |
 
-| DA 5 | `5_DA_Step5_Synthesis.py` | Combines the RQ1-RQ3 results, builds the satellite capability matrix (pixels per boma and feasibility for each sensor), the two-condition framework figure, bootstrap confidence intervals and a sensitivity analysis. | Synthesis figures and tables, `S5_synthesis_report.txt` |
+| DA 5 | `5_DA_Step5_Synthesis.py`         | Combines the RQ1-RQ3 results, builds the satellite capability matrix (pixels per boma and feasibility for each sensor), the two-condition framework figure, bootstrap confidence intervals and a sensitivity analysis. | Synthesis figures and tables, `S5_synthesis_report.txt` |
 
 
 Each analysis script writes `figures/main`, `figures/appendix`, `tables/main`, `tables/appendix` and `reports/` folders, split by what appears in the thesis body versus the appendix.
