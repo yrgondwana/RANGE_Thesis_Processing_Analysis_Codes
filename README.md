@@ -60,7 +60,7 @@ The files are numbered in the order they must be run. Every step reads the outpu
 
 ```mermaid
 flowchart TD
-    A["Georeferenced thermal orthomosaics (18 missions, 0.10 m)<br/>+ boma / ring shapefiles + master table"] --> B["DP Step 1<br/>Background outlier removal (3-            sigma)"]
+    A["Georeferenced thermal orthomosaics (18 missions, 0.10 m)<br/>+ boma / ring shapefiles + master table"] --> B["DP Step 1<br/>Background outlier removal (3-sigma)"]
     B --> C["DP Step 2<br/>Background temperature metrics<br/>(global, 49 m ring, 98 m ring)"]
     B --> D["DP Step 3<br/>Downsampling: 12 resolutions x 1,000 offsets<br/>= 216,000 rasters"]
     C --> E["DP Step 4<br/>Thermal contrast database<br/>(1,296,108 records)"]
