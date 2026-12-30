@@ -10,10 +10,10 @@ Thesis (University of Twente repository): <https://purl.utwente.nl/essays/110811
 
 The study asks whether night-time thermal infrared (TIR) imagery from satellites could detect livestock enclosures (bomas). Satellite-scale TIR imagery over bomas does not yet exist at the needed resolution, so the study uses UAV thermal imagery as a proxy. Native 0.10 m UAV mosaics are degraded to satellite-like resolutions, and the loss of detectability is measured.
 
-- **Site:** ILRI Kapiti Research Station, Kenya (6 bomas in three size classes: Small, Medium, Large)
-- **Data:** 18 UAV thermal missions over 4 nights (24-28 September 2025), DJI Mavic 3T, LWIR, 0.10 m native GSD
-- **Simulation:** each mosaic is degraded to 12 coarser resolutions (1 to 100 m), with 1,000 random sub-pixel grid offsets per resolution, giving **216,000 downsampled rasters**
-- **Database:** thermal contrast metrics for all rasters and bomas are compiled into one analysis-ready table (**1,296,108 records**)
+- **Site:** ILRI Kapiti Research Station, Kenya (6 bomas in three size classes: Small, Medium, Large).
+- **Data:** 18 UAV thermal missions over 4 nights (24-28 September 2025), DJI Mavic 3T, LWIR, 0.10 m native GSD.
+- **Simulation:** each mosaic is degraded to 12 coarser resolutions (1 to 100 m), with 1,000 random sub-pixel grid offsets per resolution, giving **216,000 downsampled rasters**.
+- **Database:** thermal contrast metrics for all rasters and bomas are compiled into one analysis-ready table (**1,296,108 records**).
 
 ### Research questions
 
@@ -33,9 +33,7 @@ The study asks whether night-time thermal infrared (TIR) imagery from satellites
 - Occupancy (occupied vs. empty) can be detected. Precise animal counts cannot be estimated.
 
 ---
-
 ## Repository structure
-
 ```
 .
 ├── 1_Data_Pre_Processing_Codes/
@@ -53,7 +51,6 @@ The study asks whether night-time thermal infrared (TIR) imagery from satellites
 ```
 
 The files are numbered in the order they must be run. Every step reads the output of earlier steps.
-
 ---
 
 ## Pipeline overview
@@ -75,11 +72,9 @@ flowchart TD
 ---
 
 ## Step-by-step guide
-
 ### Part 1: Data pre-processing (`1_Data_Pre_Processing_Codes/`)
-
 | Step | Script | What it does | Main output |
-|---|---|---|---|
+|---   |---|---|---|
 | DP 1 | `1_DP_Step1_Outlier_Removal_.ipynb` | Removes outlier pixels from each thermal orthomosaic using a 3-sigma rule computed on background pixels only (boma pixels are never altered). Writes a QC summary. | `*_OP_GEOREF_clean.tif`, `step1_outlier_removal_summary.csv` |
 
 | DP 2 | `2_DP_Step2_Background_Metrics_Extraction_.ipynb` | Extracts background temperature statistics for every boma and mosaic from three references: the whole-scene background (all bomas excluded), a local 49 m ring and a local 98 m ring. | `background_metrics_per_boma_ALL.csv` (18 missions x 6 bomas = 108 rows) plus per-mosaic CSVs |
@@ -89,9 +84,8 @@ flowchart TD
 | DP 4 | `4_DP_Step_4_Database_Compilation_.py` | Extracts boma and background temperature statistics from all 216,018 rasters (216,000 downsampled + 18 native), computes thermal contrast metrics (ΔT, SNR, contrast ratio), and joins the ground-truth animal counts and weather metadata. Flags the rain-affected missions. | `ThermalContrastDatabase_Complete_v2.csv` |
 
 ### Part 2: Data analysis (`2_Data_Analysis_Codes/`)
-
 | Step | Script | Purpose | Key outputs |
-|---|---|---|---|
+|---   |---|---|---|
 | DA 1 | `1_DA_Step_1_EDA_.py` | Data validation and exploratory analysis at native 0.10 m. Defines the median-based contrast metric used throughout, compares the three backgrounds, and runs Spearman correlations. | EDA figures, tables and text reports |
 
 | DA 2 | `2_DA_Step_2_Temporal_RQ_1_.py` | **RQ1.** Temporal model comparison (M0 to M4), estimated marginal means by time of night, ROC analysis and the Youden detection threshold, and detection probability by time slot. | Temporal figures and tables, `S2_youden_threshold.json` |
@@ -155,7 +149,6 @@ python 2_Data_Analysis_Codes/5_DA_Step5_Synthesis.py
 ```
 
 ---
-
 ## Methodological notes
 
 - **Thermal contrast metric:** `dT_median = T_median_boma - T_background_median`, derived when the database is loaded. It is computed against three backgrounds: the 49 m ring (local, most sensitive), the 98 m ring (wider) and the global scene median.
@@ -172,7 +165,6 @@ python 2_Data_Analysis_Codes/5_DA_Step5_Synthesis.py
 ---
 
 ## Citation
-
 If you use this code, cite the thesis:
 
 > Gondwana, Y. R. (2026). *Thermal Infrared Detection of Night-Time Livestock Enclosures from Space: A Feasibility Study* (MSc thesis). University of Twente, Faculty of Geo-Information Science and Earth Observation (ITC). https://purl.utwente.nl/essays/110811
