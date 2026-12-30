@@ -72,16 +72,16 @@ flowchart TD
 ---
 
 ## Step-by-step guide
+
 ### Part 1: Data pre-processing (`1_Data_Pre_Processing_Codes/`)
+
 | Step | Script | What it does | Main output |
-|---   |---|---|---|
+|---|---|---|---|
 | DP 1 | `1_DP_Step1_Outlier_Removal_.ipynb` | Removes outlier pixels from each thermal orthomosaic using a 3-sigma rule computed on background pixels only (boma pixels are never altered). Writes a QC summary. | `*_OP_GEOREF_clean.tif`, `step1_outlier_removal_summary.csv` |
-
 | DP 2 | `2_DP_Step2_Background_Metrics_Extraction_.ipynb` | Extracts background temperature statistics for every boma and mosaic from three references: the whole-scene background (all bomas excluded), a local 49 m ring and a local 98 m ring. | `background_metrics_per_boma_ALL.csv` (18 missions x 6 bomas = 108 rows) plus per-mosaic CSVs |
-
 | DP 3 | `3_DP_Step3_Downsampling_.py` | Simulates satellite sampling: Gaussian pre-filter, then block averaging at 12 target resolutions (1, 2.5, 5, 10, 15, 20, 25, 30, 50, 60, 75, 100 m), each with 1,000 random sub-pixel grid offsets. Runs in parallel across mosaics and skips files that already exist, so it can be resumed. | 216,000 downsampled GeoTIFFs (one folder per mission and resolution) |
-
 | DP 4 | `4_DP_Step_4_Database_Compilation_.py` | Extracts boma and background temperature statistics from all 216,018 rasters (216,000 downsampled + 18 native), computes thermal contrast metrics (ΔT, SNR, contrast ratio), and joins the ground-truth animal counts and weather metadata. Flags the rain-affected missions. | `ThermalContrastDatabase_Complete_v2.csv` |
+
 
 ### Part 2: Data analysis (`2_Data_Analysis_Codes/`)
 | Step                                     | Script | Purpose | Key outputs |
