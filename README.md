@@ -164,9 +164,23 @@ python 2_Data_Analysis_Codes/5_DA_Step5_Synthesis.py
 ---
 
 ## Citation
-If you use this code, cite the thesis:
+If you use this code, please cite the thesis:
+> Gondwana, Y. R. (2026). *Thermal Infrared Detection of Night-Time Livestock Enclosures from Space: A Feasibility Study* [Thesis]. University of Twente, Enschede. https://purl.utwente.nl/essays/110811
 
-> Gondwana, Y. R. (2026). *Thermal Infrared Detection of Night-Time Livestock Enclosures from Space: A Feasibility Study* (MSc thesis). University of Twente, Faculty of Geo-Information Science and Earth Observation (ITC). https://purl.utwente.nl/essays/110811
+BibTeX:
+
+```bibtex
+@mastersthesis{Gondwana2026,
+  author  = {Gondwana, Y. R.},
+  title   = {Thermal Infrared Detection of Night-Time Livestock Enclosures from Space: A Feasibility Study},
+  school  = {University of Twente},
+  address = {Enschede},
+  type    = {Thesis},
+  month   = {June},
+  year    = {2026},
+  url     = {https://purl.utwente.nl/essays/110811}
+}
+```
 
 ## Acknowledgements
 
