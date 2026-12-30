@@ -1,6 +1,7 @@
 # Thermal Infrared Detection of Night-Time Livestock Enclosures: Processing and Analysis Code
 
-Code accompanying the MSc thesis **"Thermal Infrared Detection of Night-Time Livestock Enclosures from Space: A Feasibility Study"** (MSc Spatial Engineering, Faculty of Geo-Information Science and Earth Observation (ITC), University of Twente, 2026).
+Code accompanying the MSc thesis **"Thermal Infrared Detection of Night-Time Livestock Enclosures from Space: A Feasibility Study"** 
+MSc Spatial Engineering, Faculty of Geo-Information Science and Earth Observation (ITC), University of Twente (2026)
 
 Thesis (University of Twente repository): <https://purl.utwente.nl/essays/110811>
 
